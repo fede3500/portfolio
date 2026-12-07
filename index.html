@@ -24,7 +24,7 @@
   <link href="assets/css/tokens.css" rel="stylesheet"/>
   <link href="assets/css/base.css" rel="stylesheet"/>
   <!-- Cache key: first 12 SHA-256 characters of components.css; refresh after stylesheet edits. -->
-  <link href="assets/css/components.css?v=9c31361c7e90" rel="stylesheet"/>
+  <link href="assets/css/components.css?v=c5b03528301d" rel="stylesheet"/>
   <link href="assets/css/footer.css" rel="stylesheet"/>
   <script defer="" src="assets/js/main.js">
   </script>
@@ -45,6 +45,10 @@
     </symbol>
     <symbol id="i-external" viewbox="0 0 24 24">
      <path d="M14 4h6v6m0-6L10 14M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5">
+     </path>
+    </symbol>
+    <symbol id="i-youtube" viewbox="0 0 24 24">
+     <path d="M22 8a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3ZM10 9l5 3-5 3Z" fill="currentColor" fill-rule="evenodd" stroke="none">
      </path>
     </symbol>
     <symbol id="i-cloud" viewbox="0 0 24 24">
@@ -258,49 +262,57 @@
       Made to be explored.
      </h2>
      <p>
-      A selection of my frontend projects. Different ideas, a shared focus on clear interfaces and learning by building.
+      A selection of my technical projects, from DevOps labs and automation to web interfaces. Built through hands-on practice.
      </p>
     </div>
     <!-- Project availability follows owner-provided live and prototype links. -->
     <div class="projects-grid">
-     <article class="project-card" data-project="restaurant">
+     <article class="project-card" data-project="incident-tracker">
       <div class="project-image">
-       <img alt="Preview of the Restaurant website" decoding="async" height="500" loading="lazy" src="assets/images/projects/port-6.webp" width="500"/>
+       <img alt="IT Incident Tracker, DevOps Lab 03: automated CI pipeline with Jenkins and GitHub" decoding="async" height="768" loading="lazy" src="assets/images/projects/it-incident-tracker-cover.png" width="1365"/>
       </div>
       <div class="project-body">
        <div class="project-meta">
         <span>
-         Web development
+         DevOps lab
         </span>
         <span class="project-status">
-         Demo available
+         Source available
         </span>
        </div>
        <h3>
-        Restaurant Website 
+        IT Incident Tracker
        </h3>
        <p>
-        A restaurant website bringing menus, events and reservation information into one place.
+        A Flask incident management API with a Jenkins CI pipeline on Ubuntu, automating tests and build packaging.
        </p>
        <div class="project-end">
         <ul aria-label="Technologies" class="tag-list">
-         <li>
-          HTML
-         </li>
-         <li>
-          CSS
-         </li>
-         <li>
-          JavaScript
-         </li>
+         <li>Ubuntu</li>
+         <li>Python</li>
+         <li>Flask</li>
+         <li>Jenkins</li>
+         <li>GitHub</li>
+         <li>Pytest</li>
+         <li>Linux</li>
+         <li>Java 21</li>
         </ul>
-        <a class="text-link" href="https://fede3500.github.io/restaurant" rel="noopener noreferrer" target="_blank">
-         Explore Restaurant
-         <svg aria-hidden="true" class="icon">
-          <use href="#i-external">
-          </use>
-         </svg>
-        </a>
+        <div class="project-actions">
+         <a class="text-link" href="https://github.com/fede3500/devops-incident-tracker" rel="noopener noreferrer" target="_blank">
+          Explore Repository
+          <svg aria-hidden="true" class="icon">
+           <use href="#i-external">
+           </use>
+          </svg>
+         </a>
+         <a aria-label="Watch Lab Demo: IT Incident Tracker on YouTube (opens in a new tab)" class="project-walkthrough" href="https://www.youtube.com/watch?v=n0iInW9FQV8" rel="noopener noreferrer" target="_blank">
+          <svg aria-hidden="true" class="icon">
+           <use href="#i-youtube">
+           </use>
+          </svg>
+          Watch Lab Demo
+         </a>
+        </div>
        </div>
       </div>
      </article>

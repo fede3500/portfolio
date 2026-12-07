@@ -8,7 +8,7 @@ El sitio es una única página estática en inglés, sin framework, compilación
 
 **Narrativa.** El hero presenta únicamente frontend y UX/UI. La biografía conserva un origen personal interesante en Río Ceballos y el paso desde marketing hacia el desarrollo; necesita una transición honesta al posicionamiento actual. La cifra de dos años puede haber caducado. Las descripciones de servicios son largas, repetitivas y no reflejan las prioridades actuales.
 
-**Proyectos.** Deben conservarse los seis: Restaurant, Tech Company, Encryption Program, E-commerce, Courses y Mobile App. Los tres primeros tienen enlaces; los otros figuran como próximos. Courses contiene texto de relleno y un enlace vacío. Comprobar destinos y no inventar resultados ni convertir proyectos pendientes en casos terminados.
+**Proyectos.** Actualización del 7 de diciembre de 2026: la selección conserva seis tarjetas: IT Incident Tracker, Tech Company Website, BRICS Analyzer, E-commerce Platform, Blog Website y Mobile App Prototype. IT Incident Tracker se presenta como laboratorio DevOps, con repositorio público y walkthrough externo. Comprobar destinos y no inventar resultados ni convertir proyectos pendientes en casos terminados.
 
 **Experiencia de uso y accesibilidad.** El menú y el cierre son elementos genéricos, hay enlaces de iconos sin nombre accesible y fotografías sin alternativas útiles. El viewport deshabilita el zoom. Las tarjetas de proyecto dependen del hover para mostrar información. El formulario no tiene envío implementado pese a la afirmación del README. Revisar también el selector `.scroll-button a` usado en el cierre del menú y los listeners añadidos repetidamente al hacer scroll.
 

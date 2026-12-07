@@ -71,6 +71,12 @@
 .project-card .tag-list { margin-bottom: 18px; }
 .project-card .tag-list li { padding: 3px 8px; font-size: 12px; }
 .project-card .text-link { font-size: 12px; }
+.project-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; }
+.project-walkthrough { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 12px; white-space: nowrap; color: var(--muted); transition: color 160ms var(--ease-out), transform 160ms var(--ease-out); }
+.project-walkthrough .icon { width: 16px; height: 16px; }
+.project-walkthrough::before { content: ""; position: absolute; inset: 8px -6px; border-radius: 6px; box-shadow: 0 3px 12px #ff003333; opacity: 0; pointer-events: none; transition: opacity 160ms var(--ease-out); }
+.project-walkthrough:focus-visible { color: #ff0033; transform: none; transition: none; }
+.project-walkthrough:focus-visible::before { opacity: 1; transition: none; }
 .project-unavailable { display: inline-flex; align-items: center; min-height: 44px; font-size: 12px; color: var(--quiet); }
 .experience-item { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1.5fr); gap: 48px; border-top: 1px solid var(--border); padding-block: 32px 36px; }
 .experience-company { font-weight: 600; }
@@ -114,8 +120,11 @@
   .desktop-nav .nav-contact:hover { color: var(--cyan); border-color: var(--blue); background-color: #4070f414; box-shadow: 0 0 16px #4070f440; transform: translateY(-2px); }
   .desktop-nav .nav-contact:active { transform: translateY(0); }
   .project-card:hover { border-color: var(--quiet); } .project-card:hover .project-image img { transform: scale(1.025); }
+  .project-walkthrough:hover { color: #ff0033; transform: translateY(-2px); }
+  .project-walkthrough:hover::before { opacity: 1; }
+  .project-walkthrough:active, .project-walkthrough:focus-visible { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .desktop-nav .nav-contact:hover, .language-card:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .desktop-nav .nav-contact:hover, .language-card:hover, .project-walkthrough:hover { transform: none; } }
 @media (max-width: 960px) {
   .desktop-nav { gap: 16px; } .hero-layout { gap: 32px; } .hero h1 { font-size: 76px; } .hero-role { font-size: 26px; } .hero-intro { font-size: 14px; }
   .about-layout, .learning-layout, .lab-layout { gap: 36px; } .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
