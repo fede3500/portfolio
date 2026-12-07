@@ -1,5 +1,124 @@
 'use strict';
 
+// Native scrolling handles touch and trackpads; controls only choose a destination.
+const projectCarousel = document.querySelector('.project-carousel');
+if (projectCarousel) {
+  const track = projectCarousel.querySelector('.projects-grid');
+  const cards = [...track.querySelectorAll('.project-card')];
+  const controls = projectCarousel.querySelector('.carousel-controls');
+  const previous = projectCarousel.querySelector('.carousel-prev');
+  const next = projectCarousel.querySelector('.carousel-next');
+  const pagination = projectCarousel.querySelector('.carousel-pagination');
+  const status = projectCarousel.querySelector('.carousel-status');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let pages = [];
+  let activePage = 0;
+  let visibleCount = 1;
+  let hovered = false;
+  let focused = false;
+  let visible = false;
+  let timer = 0;
+  let scrollFrame = 0;
+  let touching = false;
+
+  const schedule = () => {
+    clearTimeout(timer);
+    const playing = !reduced.matches && !hovered && !focused && !touching && visible && !document.hidden && pages.length > 1;
+    projectCarousel.dataset.autoplay = playing ? 'playing' : 'paused';
+    status.setAttribute('aria-live', playing ? 'off' : 'polite');
+    if (playing) timer = setTimeout(() => goTo((activePage + 1) % pages.length, { automatic: true }), 6000);
+  };
+  const render = () => {
+    previous.disabled = activePage === 0;
+    next.disabled = activePage === pages.length - 1;
+    [...pagination.children].forEach((dot, index) => {
+      if (index === activePage) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+    const first = pages[activePage]?.index || 0;
+    const message = `Projects ${first + 1} to ${Math.min(first + visibleCount, cards.length)} of ${cards.length}`;
+    if (status.textContent !== message) status.textContent = message;
+    const dot = pagination.children[activePage];
+    if (dot) pagination.scrollTo({ left: dot.offsetLeft - pagination.offsetLeft - (pagination.clientWidth - dot.offsetWidth) / 2, behavior: 'auto' });
+  };
+  const goTo = (index, { automatic = false, smooth = true } = {}) => {
+    activePage = Math.max(0, Math.min(index, pages.length - 1));
+    track.scrollTo({ left: pages[activePage].left, behavior: reduced.matches || !smooth || (automatic && activePage === 0) ? 'auto' : 'smooth' });
+    render();
+    schedule();
+  };
+  const rebuild = () => {
+    if (!cards.length) return;
+    const style = getComputedStyle(track);
+    const gap = parseFloat(style.columnGap);
+    const width = track.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const cardWidth = cards[0].getBoundingClientRect().width;
+    const oldIndex = pages[activePage]?.index || 0;
+    visibleCount = Math.max(1, Math.min(cards.length, Math.round((width + gap) / (cardWidth + gap))));
+    pages = [];
+    for (let index = 0; index < cards.length; index += visibleCount) {
+      const start = Math.min(index, cards.length - visibleCount);
+      if (pages.at(-1)?.index !== start) pages.push({ index: start, left: cards[start].offsetLeft - cards[0].offsetLeft });
+    }
+    pagination.replaceChildren();
+    pages.forEach((page, index) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'carousel-dot';
+      dot.setAttribute('aria-controls', track.id);
+      dot.setAttribute('aria-label', `Show projects ${page.index + 1} to ${Math.min(page.index + visibleCount, cards.length)} of ${cards.length}`);
+      dot.addEventListener('click', event => goTo(index, { smooth: event.detail > 0 }));
+      pagination.append(dot);
+    });
+    controls.hidden = pages.length < 2;
+    goTo(pages.reduce((best, page, index) => Math.abs(page.index - oldIndex) < Math.abs(pages[best].index - oldIndex) ? index : best, 0), { smooth: false });
+  };
+  previous.addEventListener('click', event => goTo(activePage - 1, { smooth: event.detail > 0 }));
+  next.addEventListener('click', event => goTo(activePage + 1, { smooth: event.detail > 0 }));
+  projectCarousel.addEventListener('pointerdown', schedule);
+  projectCarousel.addEventListener('wheel', schedule, { passive: true });
+  projectCarousel.addEventListener('keydown', () => { focused = true; schedule(); });
+  projectCarousel.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovered = true; schedule(); } });
+  projectCarousel.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') { hovered = false; schedule(); } });
+  projectCarousel.addEventListener('focusin', event => { focused = event.target.matches(':focus-visible'); schedule(); });
+  projectCarousel.addEventListener('focusout', event => { if (!projectCarousel.contains(event.relatedTarget)) { focused = false; schedule(); } });
+  track.addEventListener('touchstart', () => { touching = true; schedule(); }, { passive: true });
+  const releaseTouch = event => {
+    touching = event.touches.length > 0;
+    schedule();
+  };
+  track.addEventListener('touchend', releaseTouch, { passive: true });
+  track.addEventListener('touchcancel', releaseTouch, { passive: true });
+  track.addEventListener('keydown', event => {
+    if (event.target !== track) return;
+    const destinations = { ArrowLeft: activePage - 1, ArrowRight: activePage + 1, Home: 0, End: pages.length - 1 };
+    if (event.key in destinations) { event.preventDefault(); goTo(destinations[event.key], { smooth: false }); }
+  });
+  track.addEventListener('scroll', () => {
+    schedule();
+    if (scrollFrame) return;
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = 0;
+      activePage = pages.reduce((best, page, index) => Math.abs(page.left - track.scrollLeft) < Math.abs(pages[best].left - track.scrollLeft) ? index : best, 0);
+      render();
+    });
+  }, { passive: true });
+  reduced.addEventListener('change', schedule);
+  document.addEventListener('visibilitychange', schedule);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => { visible = entries[0].isIntersecting; schedule(); }, { threshold: .2 }).observe(track);
+  } else visible = true;
+  projectCarousel.classList.add('is-enhanced');
+  rebuild();
+  let lastTrackWidth = track.clientWidth;
+  if ('ResizeObserver' in window) new ResizeObserver(() => {
+    if (track.clientWidth === lastTrackWidth) return;
+    lastTrackWidth = track.clientWidth;
+    rebuild();
+  }).observe(track);
+  else window.addEventListener('resize', rebuild);
+}
+
 // Pointer-only depth enriches the continuous CSS layers without resetting their animations.
 const portraitStage = document.querySelector('.portrait-stage');
 if (portraitStage) {

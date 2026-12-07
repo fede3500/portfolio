@@ -24,7 +24,7 @@
   <link href="assets/css/tokens.css" rel="stylesheet"/>
   <link href="assets/css/base.css" rel="stylesheet"/>
   <!-- Cache key: first 12 SHA-256 characters of components.css; refresh after stylesheet edits. -->
-  <link href="assets/css/components.css?v=c5b03528301d" rel="stylesheet"/>
+  <link href="assets/css/components.css?v=d840366dabce" rel="stylesheet"/>
   <link href="assets/css/footer.css" rel="stylesheet"/>
   <script defer="" src="assets/js/main.js">
   </script>
@@ -50,6 +50,12 @@
     <symbol id="i-youtube" viewbox="0 0 24 24">
      <path d="M22 8a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3ZM10 9l5 3-5 3Z" fill="currentColor" fill-rule="evenodd" stroke="none">
      </path>
+    </symbol>
+    <symbol id="i-chevron-left" viewbox="0 0 24 24">
+     <path d="m14 6-6 6 6 6"></path>
+    </symbol>
+    <symbol id="i-chevron-right" viewbox="0 0 24 24">
+     <path d="m10 6 6 6-6 6"></path>
     </symbol>
     <symbol id="i-cloud" viewbox="0 0 24 24">
      <path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 20 10a4 4 0 0 1 0 8Z">
@@ -266,7 +272,8 @@
      </p>
     </div>
     <!-- Project availability follows owner-provided live and prototype links. -->
-    <div class="projects-grid">
+    <div aria-label="Selected projects" aria-roledescription="carousel" class="project-carousel" role="region">
+    <div aria-label="Project cards" class="projects-grid" id="projects-track" role="group" tabindex="0">
      <article class="project-card" data-project="incident-tracker">
       <div class="project-image">
        <img alt="IT Incident Tracker, DevOps Lab 03: automated CI pipeline with Jenkins and GitHub" decoding="async" height="768" loading="lazy" src="assets/images/projects/it-incident-tracker-cover.png" width="1365"/>
@@ -504,6 +511,17 @@
        </div>
       </div>
      </article>
+    </div>
+    <div class="carousel-controls" hidden>
+      <button aria-controls="projects-track" aria-label="Previous projects" class="carousel-button carousel-prev" type="button">
+       <svg aria-hidden="true" class="icon"><use href="#i-chevron-left"></use></svg>
+      </button>
+     <div aria-label="Choose a project page" class="carousel-pagination" role="group"></div>
+      <button aria-controls="projects-track" aria-label="Next projects" class="carousel-button carousel-next" type="button">
+       <svg aria-hidden="true" class="icon"><use href="#i-chevron-right"></use></svg>
+      </button>
+    </div>
+    <span aria-atomic="true" aria-live="off" class="carousel-status"></span>
     </div>
    </section>
    <section aria-labelledby="expertise-title" class="section container" id="expertise">
